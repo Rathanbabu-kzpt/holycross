@@ -231,6 +231,21 @@ picture {
   filter: blur(28px) grayscale(1);
 }
 
+/* When the page loses focus (common with screenshot extensions), blur images.
+   Extensions that open a popup/overlay before capturing cause the page to lose focus. */
+.page-unfocused img {
+  filter: blur(20px) grayscale(0.8);
+  transition: filter 0.05s;
+}
+.page-unfocused .page-unfocused img {
+  filter: blur(20px) grayscale(0.8);
+}
+
+/* When screen sharing / capture is detected, fully blur images. */
+.screen-capture img {
+  filter: blur(28px) grayscale(1);
+}
+
 /* iOS Safari: no long-press preview/save sheet on links that contain photos. */
 a:has(img) {
   -webkit-touch-callout: none;

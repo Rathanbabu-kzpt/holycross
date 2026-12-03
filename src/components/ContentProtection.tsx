@@ -35,17 +35,20 @@ const MAC_OPT_KEYS = new Set([
   "KeyM", // responsive mode (Firefox)
   "KeyR", // responsive design mode (Safari)
 ]);
-const FN_KEYS = new Set(["F12"]);
+const FN_KEYS = new Set(["F12", "PrintScreen"]);
 const SHIFT_FN_KEYS = new Set(["F7", "F5", "F9", "F12"]); // Firefox style editor / profiler / storage
 
 function isBlockedShortcut(e: KeyboardEvent) {
   const code = e.code || "";
   const mod = e.ctrlKey || e.metaKey;
-  if (FN_KEYS.has(code) || e.key === "F12") return true;
+  if (FN_KEYS.has(code) || e.key === "F12" || e.key === "PrintScreen") return true;
   if (e.shiftKey && !mod && SHIFT_FN_KEYS.has(code)) return true;
   if (mod && e.shiftKey && MOD_SHIFT_KEYS.has(code)) return true;
   if (e.metaKey && e.altKey && MAC_OPT_KEYS.has(code)) return true;
   if (mod && !e.shiftKey && !e.altKey && MOD_KEYS.has(code)) return true;
+  // Win+Shift+S (Windows Snipping Tool) — only the S reaches the browser when Windows handles it,
+  // but some extension-based snipping tools use the same combo in-page.
+  if (e.metaKey && e.shiftKey && code === "KeyS") return true;
   return false;
 }
 
@@ -122,9 +125,65 @@ function restoreImage(img: HTMLImageElement) {
   delete img.dataset.protected;
 }
 
+/**
+ * Detect when the page loses focus or visibility — many screenshot extensions cause this because
+ * they open a popup, overlay, or move focus to their own UI before capturing the visible tab.
+ * We blur all images and show a shield while the page is not focused.
+ */
+function useFocusGuard(onActiveChange: (active: boolean) => void) {
+  useEffect(() => {
+    let timer: number | undefined;
+    // Small delay before un-guarding so a momentary blur (e.g. switching tabs) doesn't flicker.
+    const update = () => {
+      window.clearTimeout(timer);
+      const active = document.visibilityState === "visible" && document.hasFocus();
+      if (active) {
+        timer = window.setTimeout(() => onActiveChange(true), 120);
+      } else {
+        onActiveChange(false);
+      }
+    };
+    document.addEventListener("visibilitychange", update);
+    window.addEventListener("blur", update);
+    window.addEventListener("focus", update);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", update);
+      window.removeEventListener("blur", update);
+      window.removeEventListener("focus", update);
+    };
+  }, [onActiveChange]);
+}
+
+/**
+ * Best-effort detection of screen capture / screen sharing via getDisplayMedia.
+ * If a page detects that screen sharing is active, images are stripped.
+ */
+function useScreenCaptureDetection(onChange: (capturing: boolean) => void) {
+  useEffect(() => {
+    if (!navigator.mediaDevices) return;
+    const original = navigator.mediaDevices.getDisplayMedia;
+    if (!original) return;
+    navigator.mediaDevices.getDisplayMedia = function (constraints) {
+      onChange(true);
+      return original.call(this, constraints).then((stream) => {
+        stream.getVideoTracks().forEach((track) => {
+          track.addEventListener("ended", () => onChange(false));
+        });
+        return stream;
+      });
+    };
+    return () => {
+      navigator.mediaDevices.getDisplayMedia = original;
+    };
+  }, [onChange]);
+}
+
 export default function ContentProtection() {
   const [toast, setToast] = useState(false);
   const [devtools, setDevtools] = useState(false);
+  const [unfocused, setUnfocused] = useState(false);
+  const [screenCapture, setScreenCapture] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
 
   const onDevtools = useCallback((open: boolean) => {
@@ -133,10 +192,24 @@ export default function ContentProtection() {
   }, []);
   useDevToolsDetection(onDevtools);
 
-  // While dev tools are open: remove photo sources from the page and keep them removed,
-  // and put the overlay back (same element, original classes) if it is deleted or edited.
+  const onFocusChange = useCallback((active: boolean) => {
+    document.documentElement.classList.toggle("page-unfocused", !active);
+    setUnfocused(!active);
+  }, []);
+  useFocusGuard(onFocusChange);
+
+  const onScreenCapture = useCallback((capturing: boolean) => {
+    document.documentElement.classList.toggle("screen-capture", capturing);
+    setScreenCapture(capturing);
+  }, []);
+  useScreenCaptureDetection(onScreenCapture);
+
+  const shielded = devtools || screenCapture;
+
+  // While dev tools / screen capture are active: remove photo sources from the page and keep them
+  // removed, and put the overlay back (same element, original classes) if it is deleted or edited.
   useEffect(() => {
-    if (!devtools) return;
+    if (!shielded) return;
     const overlay = overlayRef.current;
     const home = overlay?.parentNode ?? null;
     const overlayClass = overlay?.getAttribute("class") ?? "";
@@ -183,7 +256,7 @@ export default function ContentProtection() {
       document.documentElement.classList.remove("devtools-open");
       document.querySelectorAll("img").forEach(restoreImage);
     };
-  }, [devtools]);
+  }, [shielded]);
 
   useEffect(() => {
     let timer: number | undefined;
@@ -276,7 +349,7 @@ export default function ContentProtection() {
 
   return (
     <>
-      {devtools && (
+      {shielded && (
         <div
           ref={overlayRef}
           id="protect-overlay"
@@ -293,7 +366,10 @@ export default function ContentProtection() {
             </p>
             <p className="mt-3 text-white/75">
               Photos and content on this website belong to Holy Cross High
-              School. Please close the developer tools to continue browsing.
+              School.{" "}
+              {devtools
+                ? "Please close the developer tools to continue browsing."
+                : "Screen capture is not permitted."}
             </p>
           </div>
         </div>
