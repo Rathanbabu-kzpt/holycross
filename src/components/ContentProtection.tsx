@@ -179,11 +179,123 @@ function useScreenCaptureDetection(onChange: (capturing: boolean) => void) {
   }, [onChange]);
 }
 
+/**
+ * Detect screenshot-extension overlays injected into the page DOM.
+ *
+ * Extensions like "Awesome Screenshot" inject their selection UI as a content-script modification.
+ * The page never loses focus, so the focus guard doesn't fire. Many modern extensions wrap their
+ * UI in Shadow DOM (open or closed), so a simple MutationObserver on direct children misses them.
+ *
+ * Strategy: a fast periodic scan (every 300 ms) of top-level children of <body> and <html>.
+ * For each candidate we check the element itself AND its open shadowRoot children for the
+ * screenshot-overlay fingerprint: position fixed/absolute, covers ≥ 50 % of viewport, z-index
+ * ≥ 10 000. We also flag any foreign element (not ours) that attaches a shadowRoot, since
+ * extensions almost always use one to encapsulate their UI. Our own elements are excluded by id.
+ *
+ * A MutationObserver is still used to trigger an immediate scan when children are added/removed,
+ * so there's no 300 ms gap on injection.
+ */
+const OWN_IDS = new Set(["protect-overlay", "__next", "next-route-announcer"]);
+const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "LINK", "META", "HEAD", "BODY", "NOSCRIPT"]);
+
+function isOverlayLike(el: HTMLElement): boolean {
+  const s = window.getComputedStyle(el);
+  if (s.display === "none" || s.visibility === "hidden") return false;
+  if (s.position !== "fixed" && s.position !== "absolute") return false;
+
+  const z = parseInt(s.zIndex) || 0;
+  if (z < 10000) return false;
+
+  const r = el.getBoundingClientRect();
+  return (
+    r.width >= window.innerWidth * 0.5 && r.height >= window.innerHeight * 0.5
+  );
+}
+
+function isForeignOverlay(el: Element): boolean {
+  if (!(el instanceof HTMLElement)) return false;
+  if (OWN_IDS.has(el.id)) return false;
+  if (SKIP_TAGS.has(el.tagName)) return false;
+
+  if (isOverlayLike(el)) return true;
+
+  // Check open shadow root — extensions wrap their UI in Shadow DOM.
+  try {
+    const shadow = el.shadowRoot;
+    if (shadow) {
+      for (const child of shadow.children) {
+        if (child instanceof HTMLElement && isOverlayLike(child)) return true;
+      }
+      // A shadow root on a foreign top-level element is itself suspicious;
+      // flag it if the host is reasonably large (some extensions set no z-index on the host).
+      const r = el.getBoundingClientRect();
+      if (
+        r.width >= window.innerWidth * 0.3 &&
+        r.height >= window.innerHeight * 0.3
+      )
+        return true;
+    }
+  } catch {
+    // closed shadow root — can't inspect, but its mere presence on a foreign element is a signal
+  }
+
+  return false;
+}
+
+function useExtensionOverlayDetection(onChange: (detected: boolean) => void) {
+  useEffect(() => {
+    let detected = false;
+    let unblurTimer: number | undefined;
+
+    const scan = () => {
+      let found = false;
+      const containers = [document.documentElement, document.body];
+      for (const parent of containers) {
+        if (!parent) continue;
+        for (const el of parent.children) {
+          if (isForeignOverlay(el)) {
+            found = true;
+            break;
+          }
+        }
+        if (found) break;
+      }
+
+      if (found && !detected) {
+        detected = true;
+        window.clearTimeout(unblurTimer);
+        onChange(true);
+      } else if (!found && detected) {
+        detected = false;
+        window.clearTimeout(unblurTimer);
+        // Keep images blurred for 2 s after overlay removal — some extensions remove their
+        // selection UI right before calling captureVisibleTab.
+        unblurTimer = window.setTimeout(() => onChange(false), 2000);
+      }
+    };
+
+    // Immediate scan on DOM changes (no 300 ms gap).
+    const observer = new MutationObserver(scan);
+    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.documentElement, { childList: true });
+
+    // Periodic backup scan — catches style changes the MutationObserver can't see,
+    // elements added before the observer was set up, and closed shadow roots.
+    const interval = window.setInterval(scan, 300);
+
+    return () => {
+      observer.disconnect();
+      window.clearInterval(interval);
+      window.clearTimeout(unblurTimer);
+    };
+  }, [onChange]);
+}
+
 export default function ContentProtection() {
   const [toast, setToast] = useState(false);
   const [devtools, setDevtools] = useState(false);
-  const [unfocused, setUnfocused] = useState(false);
   const [screenCapture, setScreenCapture] = useState(false);
+  const [extOverlay, setExtOverlay] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
 
   const onDevtools = useCallback((open: boolean) => {
@@ -194,7 +306,6 @@ export default function ContentProtection() {
 
   const onFocusChange = useCallback((active: boolean) => {
     document.documentElement.classList.toggle("page-unfocused", !active);
-    setUnfocused(!active);
   }, []);
   useFocusGuard(onFocusChange);
 
@@ -204,7 +315,13 @@ export default function ContentProtection() {
   }, []);
   useScreenCaptureDetection(onScreenCapture);
 
-  const shielded = devtools || screenCapture;
+  const onExtOverlay = useCallback((detected: boolean) => {
+    document.documentElement.classList.toggle("ext-overlay", detected);
+    setExtOverlay(detected);
+  }, []);
+  useExtensionOverlayDetection(onExtOverlay);
+
+  const shielded = devtools || screenCapture || extOverlay;
 
   // While dev tools / screen capture are active: remove photo sources from the page and keep them
   // removed, and put the overlay back (same element, original classes) if it is deleted or edited.
@@ -369,7 +486,9 @@ export default function ContentProtection() {
               School.{" "}
               {devtools
                 ? "Please close the developer tools to continue browsing."
-                : "Screen capture is not permitted."}
+                : extOverlay
+                  ? "Screenshot capture has been detected."
+                  : "Screen capture is not permitted."}
             </p>
           </div>
         </div>

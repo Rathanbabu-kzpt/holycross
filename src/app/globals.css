@@ -246,6 +246,12 @@ picture {
   filter: blur(28px) grayscale(1);
 }
 
+/* When a screenshot-extension overlay (e.g. Awesome Screenshot "Selected Area") is detected. */
+.ext-overlay img {
+  filter: blur(28px) grayscale(1);
+  transition: filter 0.01s;
+}
+
 /* iOS Safari: no long-press preview/save sheet on links that contain photos. */
 a:has(img) {
   -webkit-touch-callout: none;
