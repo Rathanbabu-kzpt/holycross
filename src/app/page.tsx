@@ -64,8 +64,8 @@ const facilities = [
   { icon: BookOpen, title: "Library", href: "/facilities#library", text: "Stories, references and quiet reading corners.", image: "/images/fac-library.jpg", cls: "md:col-span-2" },
   { icon: Atom, title: "Science Labs", href: "/facilities#labs", text: "Physics, chemistry and biology — learnt by doing.", image: "/images/fac-lab.jpg", cls: "" },
   { icon: Monitor, title: "Computer Lab", href: "/facilities#computer-lab", text: "Digital literacy from an early age.", image: "/images/fac-computer.jpg", cls: "" },
-  { icon: Trophy, title: "Sports & Playground", href: "/facilities#sports", text: "Open grounds for games and fitness.", image: "/images/fac-sports.jpg", cls: "md:col-span-2" },
-  { icon: Bus, title: "Transport", href: "/facilities#transport", text: "Safe, punctual buses for nearby villages and town.", image: "/images/fac-transport.jpg", cls: "md:col-span-2" },
+  { icon: Trophy, title: "Sports & Playground", href: "/facilities#sports", text: "Open grounds for games and fitness.", image: "/images/playground.jpg", cls: "md:col-span-2" },
+  { icon: Bus, title: "Transport", href: "/facilities#transport", text: "Safe, punctual buses for nearby villages and town.", image: "/images/transport-bus.jpg", cls: "md:col-span-2" },
 ];
 
 const activities = [
@@ -191,7 +191,7 @@ export default function Home() {
       </section>
 
       {/* WHY US */}
-      <section className="relative mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:pb-28">
+      <section className="relative mx-auto max-w-7xl max-xl:overflow-x-clip px-4 pb-20 sm:px-6 lg:pb-28">
         <Butterfly id="why-1" palette="mint" size={44} style={{ bottom: "6%", right: "3%" }} duration={14} delay={-2} />
         <ButterflySwarm id="why-s" count={3} seed={23} />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -213,7 +213,7 @@ export default function Home() {
       </section>
 
       {/* ACADEMICS */}
-      <section className="relative bg-white py-20 lg:py-28">
+      <section className="relative overflow-x-clip bg-white py-20 lg:py-28">
         <div className="dot-grid-dark absolute inset-0" aria-hidden />
         <PaperPlane className="top-2" />
         <ButterflySwarm id="acad-s" count={4} seed={37} />
@@ -255,7 +255,7 @@ export default function Home() {
       </section>
 
       {/* FACILITIES */}
-      <section className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
+      <section className="relative mx-auto max-w-7xl max-xl:overflow-x-clip px-4 py-20 sm:px-6 lg:py-28">
         <Butterfly id="fac-1" palette="sunset" size={52} style={{ top: "4%", right: "30%" }} duration={15} delay={-6} />
         <Butterfly id="fac-2" palette="rose" size={42} style={{ top: "12%", left: "48%" }} duration={13} delay={-1} />
         <ButterflySwarm id="fac-s" count={4} seed={41} />
@@ -318,7 +318,7 @@ export default function Home() {
         </div>
         <div className="relative mt-14 space-y-5 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
           {[rowA, rowB].map((row, r) => (
-            <div key={r} className={`flex w-max gap-5 hover:[animation-play-state:paused] ${r === 0 ? "animate-marquee" : "animate-marquee-rev"}`}>
+            <div key={r} className={`flex w-max gap-5 hover:[animation-play-state:paused] ${r === 0 ? "animate-marquee" : "animate-marquee-rev"}`} style={{ animationDuration: "75s" }}>
               {[...row, ...row, ...row, ...row].map((src, i) => (
                 <div
                   key={i}
@@ -333,7 +333,7 @@ export default function Home() {
       </section>
 
       {/* ACTIVITIES */}
-      <section className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
+      <section className="relative mx-auto max-w-7xl max-xl:overflow-x-clip px-4 py-20 sm:px-6 lg:py-28">
         <Butterfly id="act-1" palette="royal" size={56} style={{ top: "5%", left: "12%" }} duration={13} delay={-3} />
         <Butterfly id="act-2" palette="mint" size={50} style={{ top: "9%", right: "16%" }} duration={16} delay={-8} />
         <Butterfly id="act-3" palette="sunset" size={42} style={{ bottom: "6%", left: "40%" }} duration={14} delay={-11} />
@@ -368,7 +368,7 @@ export default function Home() {
       </section>
 
       {/* ADMISSIONS */}
-      <section className="relative px-4 pb-20 sm:px-6 lg:pb-28">
+      <section className="relative overflow-x-clip px-4 pb-20 sm:px-6 lg:pb-28">
         <Butterfly id="adm-1" palette="royal" size={48} style={{ top: "-4%", right: "10%" }} duration={15} delay={-3} />
         <ButterflySwarm id="adm-s" count={3} seed={79} />
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] text-white shadow-2xl">

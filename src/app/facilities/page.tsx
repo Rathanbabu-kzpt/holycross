@@ -61,8 +61,8 @@ const facilities = [
     title: "Space to run, play and grow",
     text: "Open grounds for daily play, PT, yoga and team games — because healthy bodies help build happy, focused minds.",
     points: ["Open playground", "Daily PT & yoga", "Indoor & outdoor games", "Annual sports meet"],
-    image: "/images/fac-sports.jpg",
-    imageAlt: "School sports ground and playground",
+    image: "/images/playground.jpg",
+    imageAlt: "Students running a race on the school playground",
   },
   {
     id: "transport",
@@ -71,8 +71,8 @@ const facilities = [
     title: "Safe rides to and from school",
     text: "School buses cover Ghanpur (Stn.) and nearby villages, with trained drivers and attendants for every route.",
     points: ["Routes to nearby villages", "Trained drivers", "Attendant on every bus", "Punctual pick-up & drop"],
-    image: "/images/fac-transport.jpg",
-    imageAlt: "Indian school buses parked in a yard",
+    image: "/images/transport-bus.jpg",
+    imageAlt: "Yellow school bus",
   },
 ];
 

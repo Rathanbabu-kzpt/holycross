@@ -61,4 +61,7 @@ export const slides = [
   },
 ];
 
-export const galleryStrip = Array.from({ length: 8 }, (_, i) => `/images/gallery-${String(i + 1).padStart(2, "0")}.jpg`);
+// School photos for the moving strip: first half is the top row, second half the bottom row.
+export const galleryStrip = ["01", "03", "06", "08", "10", "07", "02", "04", "09", "05", "11", "12"].map(
+  (n) => `/images/school-${n}.jpg`
+);
