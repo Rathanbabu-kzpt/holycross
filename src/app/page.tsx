@@ -53,10 +53,10 @@ const crest = [
 ];
 
 const stages = [
-  { label: "Pre-Primary", classes: "Nursery · LKG · UKG", text: "Play-based learning that builds curiosity and confidence.", image: "/images/stage-preprimary.jpg" },
-  { label: "Primary", classes: "Classes I – V", text: "Strong foundations in language, numeracy and discovery.", image: "/images/stage-primary.jpg" },
-  { label: "Upper Primary", classes: "Classes VI – VII", text: "Deeper thinking with projects, labs and teamwork.", image: "/images/stage-upper.jpg" },
-  { label: "High School", classes: "Classes VIII – X", text: "Focused preparation for board exams and beyond.", image: "/images/stage-high.jpg" },
+  { label: "Pre-Primary", classes: "Nursery · LKG · UKG", text: "Play-based learning that builds curiosity and confidence.", image: "/images/stage-teddy.jpg", alt: "Teddy bear" },
+  { label: "Primary", classes: "Classes I – V", text: "Strong foundations in language, numeracy and discovery.", image: "/images/stage-supplies.jpg", alt: "Colourful school supplies" },
+  { label: "Upper Primary", classes: "Classes VI – VII", text: "Deeper thinking with projects, labs and teamwork.", image: "/images/stage-globe-stand.jpg", alt: "Globe on a brass stand" },
+  { label: "High School", classes: "Classes VIII – X", text: "Focused preparation for board exams and beyond.", image: "/images/stage-library.jpg", alt: "Library bookshelves" },
 ];
 
 const facilities = [
@@ -69,10 +69,10 @@ const facilities = [
 ];
 
 const activities = [
-  { icon: Trophy, title: "Sports & Games", href: "/activities#sports", text: "Athletics, kabaddi, kho-kho, cricket and yoga.", image: "/images/act-sports.jpg" },
-  { icon: Palette, title: "Arts & Culture", href: "/activities#arts", text: "Drawing, craft, dance and drama.", image: "/images/act-arts.jpg" },
-  { icon: Music, title: "Music & Stage", href: "/activities#arts", text: "Songs, performances and confident speaking.", image: "/images/act-music.jpg" },
-  { icon: PartyPopper, title: "Celebrations", href: "/activities#celebrations", text: "Annual Day, festivals and national days.", image: "/images/act-celebrations.jpg" },
+  { icon: Trophy, title: "Sports & Games", href: "/activities#sports", text: "Athletics, kabaddi, kho-kho, cricket and yoga.", image: "/images/activity-football.jpg" },
+  { icon: Palette, title: "Arts & Culture", href: "/activities#arts", text: "Drawing, craft, dance and drama.", image: "/images/activity-paints.jpg" },
+  { icon: Music, title: "Music & Stage", href: "/activities#arts", text: "Songs, performances and confident speaking.", image: "/images/activity-stage.jpg" },
+  { icon: PartyPopper, title: "Celebrations", href: "/activities#celebrations", text: "Annual Day, festivals and national days.", image: "/images/activity-balloons.jpg" },
 ];
 
 const steps = [
@@ -127,10 +127,10 @@ export default function Home() {
           <Reveal className="relative mx-auto w-full max-w-xl pb-10 pr-6 sm:pr-16">
             <div className="absolute -left-8 -top-8 h-40 w-40 rounded-full bg-gold/30 blur-2xl" aria-hidden />
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-2xl">
-              <Image src="/images/welcome-main.jpg" alt="Young girl reading a book" fill sizes="(min-width:1024px) 520px, 90vw" className="object-cover" />
+              <Image src="/images/welcome-campus.jpg" alt="Holy Cross High School building" fill sizes="(min-width:1024px) 520px, 90vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-2 right-0 aspect-square w-1/2 overflow-hidden rounded-[2rem] border-8 border-cream shadow-2xl">
-              <Image src="/images/welcome-small.jpg" alt="Happy student giving a thumbs up in class" fill sizes="260px" className="object-cover" />
+              <Image src="/images/welcome-trophies.jpg" alt="Arts and sports trophies at Holy Cross High School" fill sizes="260px" className="object-cover" />
             </div>
             {/* Rotating motto badge */}
             <div className="absolute -left-4 bottom-24 grid h-36 w-36 place-items-center rounded-full bg-navy shadow-2xl sm:-left-10">
@@ -235,9 +235,9 @@ export default function Home() {
             {stages.map((s, i) => (
               <Reveal key={s.label} delay={i * 100}>
                 <div className="group relative h-[26rem] overflow-hidden rounded-[2rem] shadow-lg">
-                  <Image src={s.image} alt={`${s.label} students`} fill sizes="(min-width:1024px) 300px, (min-width:640px) 45vw, 90vw" className="object-cover transition duration-700 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent transition duration-500 group-hover:via-navy/60" />
-                  <span className="absolute left-6 top-6 rounded-full bg-white/15 px-3 py-1 font-display text-sm font-semibold text-white ring-1 ring-white/30 backdrop-blur-md">
+                  <Image src={s.image} alt={s.alt} fill sizes="(min-width:1024px) 300px, (min-width:640px) 45vw, 90vw" className="object-cover transition duration-700 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy from-10% via-navy/60 via-25% to-transparent to-50% transition duration-500 group-hover:via-navy/80" />
+                  <span className="absolute left-6 top-6 rounded-full bg-navy/50 px-3 py-1 font-display text-sm font-semibold text-white ring-1 ring-white/30 backdrop-blur-md">
                     0{i + 1}
                   </span>
                   <div className="absolute inset-x-0 bottom-0 p-6 text-white">

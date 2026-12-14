@@ -22,7 +22,7 @@ const facilities = [
     text: "Spacious, well-lit and airy classrooms where teachers use digital tools to make every lesson clear, visual and engaging.",
     points: ["Digital teaching aids", "Good natural light & ventilation", "Comfortable seating", "Child-friendly displays"],
     image: "/images/fac-classroom.jpg",
-    imageAlt: "Student studying in a bright classroom",
+    imageAlt: "Empty classroom with desks and chalkboard",
   },
   {
     id: "library",
@@ -32,7 +32,7 @@ const facilities = [
     text: "Story books, reference books and magazines for every age — with regular reading periods to build a lifelong love of books.",
     points: ["Books for every class", "Weekly reading periods", "Reference & general knowledge", "Quiet reading corner"],
     image: "/images/fac-library.jpg",
-    imageAlt: "Child reading a book",
+    imageAlt: "Library bookshelves filled with books",
   },
   {
     id: "labs",
@@ -52,7 +52,7 @@ const facilities = [
     text: "Students learn computer basics, typing, safe internet use and simple coding — skills they’ll use all their lives.",
     points: ["Computer basics & typing", "Introduction to coding", "Safe internet habits", "Supervised practice"],
     image: "/images/fac-computer.jpg",
-    imageAlt: "Child learning on a laptop",
+    imageAlt: "Computer lab with monitors and keyboards",
   },
   {
     id: "sports",
@@ -62,7 +62,7 @@ const facilities = [
     text: "Open grounds for daily play, PT, yoga and team games — because healthy bodies help build happy, focused minds.",
     points: ["Open playground", "Daily PT & yoga", "Indoor & outdoor games", "Annual sports meet"],
     image: "/images/fac-sports.jpg",
-    imageAlt: "Children playing outdoors",
+    imageAlt: "School sports ground and playground",
   },
   {
     id: "transport",
@@ -72,7 +72,7 @@ const facilities = [
     text: "School buses cover Ghanpur (Stn.) and nearby villages, with trained drivers and attendants for every route.",
     points: ["Routes to nearby villages", "Trained drivers", "Attendant on every bus", "Punctual pick-up & drop"],
     image: "/images/fac-transport.jpg",
-    imageAlt: "Student with school bag",
+    imageAlt: "Indian school buses parked in a yard",
   },
 ];
 

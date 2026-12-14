@@ -20,8 +20,8 @@ const activities = [
     title: "Fitness, teamwork and spirit",
     text: "Every child plays. Regular PT and coached games build fitness, teamwork and a healthy competitive spirit.",
     points: ["Athletics", "Kabaddi & kho-kho", "Cricket & football", "Volleyball", "Yoga", "Chess & carrom"],
-    image: "/images/act-sports.jpg",
-    imageAlt: "Children playing football",
+    image: "/images/school-03.jpg",
+    imageAlt: "Girls’ running race on sports day",
   },
   {
     id: "arts",
@@ -30,8 +30,8 @@ const activities = [
     title: "Every talent finds a stage",
     text: "Drawing, craft, music, dance and drama help children express themselves and grow in confidence.",
     points: ["Drawing & painting", "Craft work", "Classical & folk dance", "Music & singing", "Drama & skits", "Elocution"],
-    image: "/images/act-arts.jpg",
-    imageAlt: "Child painting",
+    image: "/images/school-01.jpg",
+    imageAlt: "Students performing a traditional dance on stage",
   },
   {
     id: "clubs",
@@ -40,8 +40,8 @@ const activities = [
     title: "Explore what you love",
     text: "Clubs give students a space to follow their interests, work in teams and learn beyond the textbook.",
     points: ["Science club", "Eco club", "Literary club", "Maths club", "Quiz club", "Reading club"],
-    image: "/images/hero-2.jpg",
-    imageAlt: "Students working together",
+    image: "/images/fac-lab.jpg",
+    imageAlt: "Science laboratory glassware",
   },
   {
     id: "celebrations",
@@ -50,8 +50,8 @@ const activities = [
     title: "Festivals and special days",
     text: "We celebrate our nation, our cultures and our achievements together — as one Holy Cross family.",
     points: ["Annual Day", "Sports Day", "Independence & Republic Day", "Children’s Day", "Teachers’ Day", "Festival celebrations"],
-    image: "/images/act-celebrations.jpg",
-    imageAlt: "Young dancer in festive costume",
+    image: "/images/school-05.jpg",
+    imageAlt: "Lighting the ceremonial lamp at a school event",
   },
 ];
 
@@ -70,7 +70,7 @@ export default function ActivitiesPage() {
         title="Beyond the"
         highlight="classroom"
         intro="Every child has a spark. Sports, arts, clubs and celebrations help them find it and let it shine."
-        image="/images/act-music.jpg"
+        image="/images/school-08.jpg"
         sections={activities.map((a) => ({ label: a.eyebrow, href: `#${a.id}`, icon: a.icon }))}
       />
 

@@ -8,21 +8,21 @@ export default function Logo({ light = false }: { light?: boolean }) {
       <Image
         src="/brand/logo-512.png"
         alt=""
-        width={80}
-        height={80}
+        width={96}
+        height={96}
         priority
-        className="h-14 w-14 shrink-0 drop-shadow-lg transition-transform duration-500 group-hover:rotate-[10deg] sm:h-[4.5rem] sm:w-[4.5rem]"
+        className="h-16 w-16 shrink-0 drop-shadow-lg transition-transform duration-500 group-hover:rotate-[10deg] sm:h-20 sm:w-20"
       />
       <span className="leading-tight">
         <span
-          className={`block whitespace-nowrap font-display text-lg font-bold tracking-tight transition-colors sm:text-[1.35rem] ${
+          className={`block whitespace-nowrap font-display text-xl font-bold tracking-tight transition-colors sm:text-2xl ${
             light ? "text-white" : "text-navy"
           }`}
         >
           {school.name}
         </span>
         <span
-          className={`block whitespace-nowrap text-xs font-semibold tracking-wide sm:text-[13px] transition-colors ${
+          className={`block whitespace-nowrap text-sm font-semibold tracking-wide sm:text-[15px] transition-colors ${
             light ? "text-gold" : "text-crimson"
           }`}
         >

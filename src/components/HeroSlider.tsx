@@ -62,7 +62,12 @@ export default function HeroSlider() {
                 className="object-cover"
               />
             </div>
-            <div className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/70 to-navy/10" />
+            {/* Lighter shade on campus photos so the building stays visible */}
+            <div
+              className={`absolute inset-0 bg-gradient-to-r ${
+                s.building ? "from-navy/85 via-navy/45 to-transparent" : "from-navy/95 via-navy/70 to-navy/10"
+              }`}
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-navy/40" />
 
             {active && (
@@ -120,7 +125,10 @@ export default function HeroSlider() {
       {/* Controls */}
       <div className="absolute inset-x-0 bottom-0 z-20">
         <div className="mx-auto flex max-w-7xl items-end justify-between gap-6 px-4 pb-8 sm:px-6 sm:pb-10">
-          <div className="grid flex-1 grid-cols-4 gap-3 sm:gap-5 lg:max-w-3xl">
+          <div
+            className="grid flex-1 gap-3 sm:gap-5 lg:max-w-4xl"
+            style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
+          >
             {slides.map((s, i) => (
               <button
                 key={s.label}

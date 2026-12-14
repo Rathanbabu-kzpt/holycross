@@ -86,7 +86,7 @@ export const nav: NavItem[] = [
     icon: School,
     intro: "Discover the story, values and people behind Holy Cross High School.",
     feature: {
-      image: "/images/welcome-main.jpg",
+      image: "/images/welcome-campus.jpg",
       title: "Wisdom is Light",
       text: "Our motto guides everything we do.",
       cta: { label: "Read our story", href: "/about" },
@@ -104,7 +104,7 @@ export const nav: NavItem[] = [
     icon: ClipboardList,
     intro: "Everything parents need to know to join the Holy Cross family.",
     feature: {
-      image: "/images/hero-1.jpg",
+      image: "/images/stage-supplies.jpg",
       title: `Admissions open ${school.admissionYear}`,
       text: "Seats are limited — apply early.",
       cta: { label: "Apply now", href: "/admissions#apply" },
@@ -122,7 +122,7 @@ export const nav: NavItem[] = [
     icon: Monitor,
     intro: "Bright, safe spaces where children learn, explore and play.",
     feature: {
-      image: "/images/fac-classroom.jpg",
+      image: "/images/fac-computer.jpg",
       title: "Learning spaces",
       text: "Smart classrooms, labs and more.",
       cta: { label: "Explore facilities", href: "/facilities" },
@@ -142,9 +142,9 @@ export const nav: NavItem[] = [
     icon: Images,
     intro: "Moments of joy, learning and celebration from our campus.",
     feature: {
-      image: "/images/gallery-01.jpg",
+      image: "/images/welcome-trophies.jpg",
       title: "Life at Holy Cross",
-      text: "See our students in action.",
+      text: "Proud moments from our school.",
       cta: { label: "Open gallery", href: "/gallery" },
     },
     children: [
@@ -159,7 +159,7 @@ export const nav: NavItem[] = [
     icon: Palette,
     intro: "Sports, arts and clubs that help every child find their spark.",
     feature: {
-      image: "/images/act-music.jpg",
+      image: "/images/activity-paints.jpg",
       title: "Beyond the classroom",
       text: "Dance, music, sport and more.",
       cta: { label: "See activities", href: "/activities" },

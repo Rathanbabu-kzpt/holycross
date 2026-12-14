@@ -13,7 +13,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
   const [open, setOpen] = useState<number | null>(null);
   const shown = filter === "All" ? photos : photos.filter((p) => p.category === filter);
 
-  // Two featured (double-size) tiles in the full view; 2×4 + 13 singles fills 7 even rows of 3.
+  // Two featured (double-size) tiles in the full view; 2×4 + 10 singles fills 6 even rows of 3.
   const isBig = (i: number) => filter === "All" && (i === 0 || i === 7);
 
   const step = useCallback(

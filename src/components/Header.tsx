@@ -95,7 +95,7 @@ export default function Header() {
               : "bg-transparent"
           }`}
         >
-          <div className={`relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 transition-all duration-300 sm:px-6 ${solid ? "h-20" : "h-24 sm:h-28"}`}>
+          <div className={`relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 transition-all duration-300 sm:px-6 ${solid ? "h-24" : "h-28 sm:h-32"}`}>
             <Logo light={!solid} />
 
             {/* Desktop nav */}

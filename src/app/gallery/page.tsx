@@ -15,27 +15,24 @@ export const metadata: Metadata = {
 };
 
 const photos: Photo[] = [
-  { src: "/images/hero-2.jpg", alt: "Drawing together in class", category: "Classroom" },
-  { src: "/images/welcome-main.jpg", alt: "Lost in a good book", category: "Reading" },
-  { src: "/images/act-sports.jpg", alt: "Football at break time", category: "Sports" },
-  { src: "/images/act-music.jpg", alt: "Classical dance performance", category: "Arts" },
-  { src: "/images/stage-upper.jpg", alt: "Focused at her desk", category: "Classroom" },
-  { src: "/images/hero-4.jpg", alt: "Cricket practice", category: "Sports" },
-  { src: "/images/gallery-01.jpg", alt: "Reading outdoors", category: "Reading" },
-  { src: "/images/act-arts.jpg", alt: "Painting time", category: "Arts" },
-  { src: "/images/welcome-small.jpg", alt: "Thumbs up for learning", category: "Classroom" },
-  { src: "/images/fac-sports.jpg", alt: "Playing together outdoors", category: "Sports" },
-  { src: "/images/gallery-06.jpg", alt: "Story time", category: "Reading" },
-  { src: "/images/act-celebrations.jpg", alt: "Festive costume", category: "Arts" },
-  { src: "/images/stage-primary.jpg", alt: "Colours and creativity", category: "Arts" },
-  { src: "/images/gallery-04.jpg", alt: "Friends forever", category: "Classroom" },
-  { src: "/images/stage-high.jpg", alt: "Reading in the sun", category: "Reading" },
+  { src: "/images/school-01.jpg", alt: "Traditional dance at the Valedictory Ceremony 2025–26", category: "Events" },
+  { src: "/images/school-02.jpg", alt: "House march past with flags", category: "Sports" },
+  { src: "/images/school-03.jpg", alt: "Girls’ running race", category: "Sports" },
+  { src: "/images/school-04.jpg", alt: "Students in classical dance costumes", category: "Events" },
+  { src: "/images/school-05.jpg", alt: "Lighting the ceremonial lamp", category: "Events" },
+  { src: "/images/school-06.jpg", alt: "Arts and sports trophies", category: "Events" },
+  { src: "/images/school-07.jpg", alt: "Students with the winners’ and runners-up trophies", category: "Events" },
+  { src: "/images/school-08.jpg", alt: "Musical chairs in the school yard", category: "Sports" },
+  { src: "/images/school-09.jpg", alt: "Boys’ running race", category: "Sports" },
+  { src: "/images/school-10.jpg", alt: "Getting ready at the starting line", category: "Sports" },
+  { src: "/images/school-11.jpg", alt: "Waiting for the race to begin", category: "Sports" },
+  { src: "/images/school-12.jpg", alt: "Students on stage at the Valedictory Ceremony 2025–26", category: "Events" },
 ];
 
 const videos = [
-  { image: "/images/act-music.jpg", title: "Annual Day performances" },
-  { image: "/images/hero-4.jpg", title: "Sports Day highlights" },
-  { image: "/images/act-celebrations.jpg", title: "Cultural celebrations" },
+  { image: "/images/school-01.jpg", title: "Annual Day performances" },
+  { image: "/images/school-03.jpg", title: "Sports Day highlights" },
+  { image: "/images/school-04.jpg", title: "Cultural celebrations" },
 ];
 
 const events = [
@@ -59,7 +56,7 @@ export default function GalleryPage() {
         title="Moments that make"
         highlight="memories"
         intro="A glimpse of everyday life at Holy Cross — learning, playing, creating and celebrating together."
-        image="/images/gallery-01.jpg"
+        image="/images/school-02.jpg"
         sections={[
           { label: "Photo Gallery", href: "#photos", icon: Images },
           { label: "Video Gallery", href: "#videos", icon: Clapperboard },

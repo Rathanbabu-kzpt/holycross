@@ -4,7 +4,27 @@
 
 export const slides = [
   {
-    image: "/images/hero-1.jpg",
+    image: "/images/campus-1.jpg",
+    building: true,
+    eyebrow: "Our campus",
+    title: "Welcome to",
+    highlight: "Holy Cross",
+    text: "Bright classrooms and open spaces in Ghanpur (Stn.), where children learn, play and grow.",
+    cta: { label: "Explore Facilities", href: "/facilities" },
+    label: "Our School",
+  },
+  {
+    image: "/images/campus-2.jpg",
+    building: true,
+    eyebrow: "Visit us",
+    title: "Come and see",
+    highlight: "our campus",
+    text: "Meet our teachers, walk through the school and find out if it is the right place for your child.",
+    cta: { label: "Plan a Visit", href: "/contact" },
+    label: "Campus",
+  },
+  {
+    image: "/images/banner-1.jpg",
     eyebrow: "Admissions open · 2027–28",
     title: "Where every child",
     highlight: "shines brighter",
@@ -13,7 +33,7 @@ export const slides = [
     label: "Admissions",
   },
   {
-    image: "/images/hero-2.jpg",
+    image: "/images/banner-2.jpg",
     eyebrow: "Academic excellence",
     title: "Learning that",
     highlight: "lights the way",
@@ -22,7 +42,7 @@ export const slides = [
     label: "Academics",
   },
   {
-    image: "/images/hero-3.jpg",
+    image: "/images/banner-trophies.jpg",
     eyebrow: "Wisdom is Light",
     title: "Building minds,",
     highlight: "shaping character",
@@ -31,7 +51,7 @@ export const slides = [
     label: "Our Values",
   },
   {
-    image: "/images/hero-4.jpg",
+    image: "/images/banner-activities.jpg",
     eyebrow: "Beyond the classroom",
     title: "Play, create and",
     highlight: "grow together",

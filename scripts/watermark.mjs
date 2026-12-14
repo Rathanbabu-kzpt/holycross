@@ -2,7 +2,7 @@
 //
 //   photos-original/*.jpg  (clean originals — NOT served to the public)
 //        ↓  npm run watermark
-//   public/images/*.jpg    (watermarked copies used by the website)
+//   public/images/*.jpg    (watermarked copies used by the website; files in NO_WATERMARK stay clean)
 //
 // To add or replace a photo: put the clean file in photos-original/ (same file name the site uses),
 // then run `npm run watermark`.
@@ -14,6 +14,8 @@ const root = path.dirname(path.dirname(new URL(import.meta.url).pathname));
 const SRC = path.join(root, "photos-original");
 const OUT = path.join(root, "public", "images");
 const LOGO = path.join(root, "public", "brand", "logo-512.png");
+// Homepage banner photos (slides in src/content/home.ts) are published without a watermark.
+const NO_WATERMARK = new Set(["campus-1.jpg", "campus-2.jpg", "banner-1.jpg", "banner-2.jpg", "banner-trophies.jpg", "banner-activities.jpg"]);
 const TEXT = "HOLY CROSS HIGH SCHOOL · GHANPUR (STN.)";
 
 /** Diagonal repeating text across the whole photo. */
@@ -61,11 +63,14 @@ for (const f of files) {
   const { width: w, height: h } = await src.metadata();
   const { img, bw, bh } = await badge(w);
   const margin = Math.round(w * 0.02);
+  const marks = NO_WATERMARK.has(f)
+    ? []
+    : [
+        { input: tileSvg(w, h), left: 0, top: 0 },
+        { input: img, left: w - bw - margin, top: h - bh - margin },
+      ];
   await src
-    .composite([
-      { input: tileSvg(w, h), left: 0, top: 0 },
-      { input: img, left: w - bw - margin, top: h - bh - margin },
-    ])
+    .composite(marks)
     .jpeg({ quality: 80, mozjpeg: true })
     .withMetadata({ exif: { IFD0: { Copyright: "Holy Cross High School, Ghanpur (Stn.)" } } })
     .toFile(path.join(OUT, f.replace(/\.(png|webp)$/i, ".jpg")));
