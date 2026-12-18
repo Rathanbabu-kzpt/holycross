@@ -31,7 +31,7 @@ import { school } from "@/content/site";
 
 const ribbon = [
   `Admissions open ${school.admissionYear}`,
-  "Nursery to Class X",
+  "LKG to Class X",
   "Smart classrooms",
   "Caring teachers",
   "Sports & arts",
@@ -53,7 +53,7 @@ const crest = [
 ];
 
 const stages = [
-  { label: "Pre-Primary", classes: "Nursery · LKG · UKG", text: "Play-based learning that builds curiosity and confidence.", image: "/images/stage-teddy.jpg", alt: "Teddy bear" },
+  { label: "Pre-Primary", classes: "LKG · UKG", text: "Play-based learning that builds curiosity and confidence.", image: "/images/stage-teddy.jpg", alt: "Teddy bear" },
   { label: "Primary", classes: "Classes I – V", text: "Strong foundations in language, numeracy and discovery.", image: "/images/stage-supplies.jpg", alt: "Colourful school supplies" },
   { label: "Upper Primary", classes: "Classes VI – VII", text: "Deeper thinking with projects, labs and teamwork.", image: "/images/stage-globe-stand.jpg", alt: "Globe on a brass stand" },
   { label: "High School", classes: "Classes VIII – X", text: "Focused preparation for board exams and beyond.", image: "/images/stage-library.jpg", alt: "Library bookshelves" },
@@ -229,7 +229,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Academics"
             title={<>A learning journey for <span className="text-gradient">every stage</span></>}
-            intro="From the first day of Nursery to the final board exam, our programmes grow with your child."
+            intro="From the first day of LKG to the final board exam, our programmes grow with your child."
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {stages.map((s, i) => (

@@ -34,7 +34,7 @@ const faqs = [
   },
   {
     q: "Which classes does the school offer?",
-    a: "We offer Nursery, LKG and UKG, followed by Classes I to X.",
+    a: "We offer LKG and UKG, followed by Classes I to X.",
   },
   {
     q: "How can I find out about fees?",

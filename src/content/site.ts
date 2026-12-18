@@ -59,8 +59,8 @@ export type SocialName = "Facebook" | "Instagram" | "YouTube";
 
 // TODO: paste the school's real page URLs here — an empty url shows the icon without a link.
 export const socials: { name: SocialName; url: string }[] = [
-  { name: "Facebook", url: "" },
-  { name: "Instagram", url: "" },
+  { name: "Facebook", url: "https://www.facebook.com/people/Holy-Cross-High-School-Ghanpur/61596378181119/" },
+  { name: "Instagram", url: "https://www.instagram.com/holycrosshighschoolghanpur/" },
   { name: "YouTube", url: "" },
 ];
 

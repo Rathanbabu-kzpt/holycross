@@ -37,7 +37,7 @@ export const slides = [
     eyebrow: "Academic excellence",
     title: "Learning that",
     highlight: "lights the way",
-    text: "Experienced teachers, smart classrooms and hands-on learning from Nursery to Class X.",
+    text: "Experienced teachers, smart classrooms and hands-on learning from LKG to Class X.",
     cta: { label: "Explore Facilities", href: "/facilities" },
     label: "Academics",
   },

@@ -45,7 +45,7 @@ const documents = [
 
 // Indicative guideline only — confirm with the office for the current year.
 const eligibility = [
-  { stage: "Pre-Primary", rows: [["Nursery", "3+ years"], ["LKG", "4+ years"], ["UKG", "5+ years"]] },
+  { stage: "Pre-Primary", rows: [["LKG", "4+ years"], ["UKG", "5+ years"]] },
   { stage: "Primary", rows: [["Class I", "6+ years"], ["Classes II – V", "As per previous class"]] },
   { stage: "Upper Primary & High School", rows: [["Classes VI – VII", "Pass in previous class"], ["Classes VIII – X", "Pass in previous class + TC"]] },
 ];

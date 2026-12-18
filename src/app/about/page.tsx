@@ -105,7 +105,7 @@ export default function AboutPage() {
               </p>
             </Reveal>
             <Reveal delay={200} className="mt-8 grid gap-x-6 gap-y-3 sm:grid-cols-2">
-              {["Nursery to Class X", "English medium", "Co-educational", "Est. 2003"].map((t) => (
+              {["LKG to Class X", "English medium", "Co-educational", "Est. 2003"].map((t) => (
                 <p key={t} className="flex items-center gap-2.5 font-semibold text-navy">
                   <CheckCircle2 className="h-5 w-5 shrink-0 text-crimson" /> {t}
                 </p>
