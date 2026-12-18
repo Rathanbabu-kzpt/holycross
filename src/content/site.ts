@@ -116,26 +116,27 @@ export const nav: NavItem[] = [
       { label: "Apply Online", href: "/admissions#apply", description: "Start your application", icon: PenLine },
     ],
   },
-  {
-    label: "Facilities",
-    href: "/facilities",
-    icon: Monitor,
-    intro: "Bright, safe spaces where children learn, explore and play.",
-    feature: {
-      image: "/images/fac-computer.jpg",
-      title: "Learning spaces",
-      text: "Smart classrooms, labs and more.",
-      cta: { label: "Explore facilities", href: "/facilities" },
-    },
-    children: [
-      { label: "Smart Classrooms", href: "/facilities#classrooms", description: "Bright, digital-ready rooms", icon: Monitor },
-      { label: "Library", href: "/facilities#library", description: "A home for curious readers", icon: BookOpen },
-      { label: "Science Laboratories", href: "/facilities#labs", description: "Learning by doing", icon: FlaskConical },
-      { label: "Computer Lab", href: "/facilities#computer-lab", description: "Digital skills for tomorrow", icon: Laptop },
-      { label: "Sports & Playground", href: "/facilities#sports", description: "Space to play and grow", icon: Trophy },
-      { label: "Transport", href: "/facilities#transport", description: "Safe rides to and from school", icon: Bus },
-    ],
-  },
+  // Facilities menu hidden
+  // {
+  //   label: "Facilities",
+  //   href: "/facilities",
+  //   icon: Monitor,
+  //   intro: "Bright, safe spaces where children learn, explore and play.",
+  //   feature: {
+  //     image: "/images/fac-computer.jpg",
+  //     title: "Learning spaces",
+  //     text: "Smart classrooms, labs and more.",
+  //     cta: { label: "Explore facilities", href: "/facilities" },
+  //   },
+  //   children: [
+  //     { label: "Smart Classrooms", href: "/facilities#classrooms", description: "Bright, digital-ready rooms", icon: Monitor },
+  //     { label: "Library", href: "/facilities#library", description: "A home for curious readers", icon: BookOpen },
+  //     { label: "Science Laboratories", href: "/facilities#labs", description: "Learning by doing", icon: FlaskConical },
+  //     { label: "Computer Lab", href: "/facilities#computer-lab", description: "Digital skills for tomorrow", icon: Laptop },
+  //     { label: "Sports & Playground", href: "/facilities#sports", description: "Space to play and grow", icon: Trophy },
+  //     { label: "Transport", href: "/facilities#transport", description: "Safe rides to and from school", icon: Bus },
+  //   ],
+  // },
   {
     label: "Gallery",
     href: "/gallery",

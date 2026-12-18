@@ -64,7 +64,7 @@ export default function AdmissionsPage() {
         title="Admissions open"
         highlight={school.admissionYear}
         intro="Join the Holy Cross family. Here’s everything you need — from the admission process to applying online."
-        image="/images/hero-1.jpg"
+        image="/images/welcome-campus.jpg"
         sections={[
           { label: "Process", href: "#process", icon: ClipboardList },
           { label: "Eligibility", href: "#eligibility", icon: UserCheck },
@@ -102,7 +102,7 @@ export default function AdmissionsPage() {
 
           <Reveal className="mt-20 grid items-center gap-10 overflow-hidden rounded-[2.5rem] bg-white p-6 ring-1 ring-line sm:p-10 lg:grid-cols-5">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] lg:col-span-2">
-              <Image src="/images/gallery-05.jpg" alt="Student studying at her desk" fill sizes="(min-width:1024px) 420px, 100vw" className="object-cover" />
+              <Image src="/images/gallery-06.jpg" alt="Child reading a book outdoors" fill sizes="(min-width:1024px) 420px, 100vw" className="object-cover" />
             </div>
             <div className="lg:col-span-3">
               <p className="eyebrow text-crimson">
@@ -205,7 +205,7 @@ export default function AdmissionsPage() {
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <div className="relative h-full min-h-[28rem] overflow-hidden rounded-[2rem] shadow-xl">
-              <Image src="/images/hero-3.jpg" alt="Parent and child reading together" fill sizes="(min-width:1024px) 500px, 100vw" className="object-cover" />
+              <Image src="/images/gallery-02.jpg" alt="Parent and child exploring on a tablet" fill sizes="(min-width:1024px) 500px, 100vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-8 text-white">
                 <p className="eyebrow text-gold">
